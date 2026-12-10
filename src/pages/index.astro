@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-
 import Tamagotchi from "../components/Tamagotchi.vue";
 ---
 
@@ -9,19 +8,35 @@ import Tamagotchi from "../components/Tamagotchi.vue";
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Tama</title>
   </head>
-  <body class="bg-slate-100">
-    <main class="p-6">
-      <h1 class="text-center text-3xl font-bold uppercase">Tama</h1>
+  <body class="min-h-dvh bg-neutral-950 text-neutral-200 antialiased">
+    <div class="mx-auto">
+      <header>
+        <h1>Tama</h1>
+      </header>
 
-      <div class="mt-24 w-full grid place-items-center">
-        <div class="border-emerald-700 border-8 max-w-sm w-full h-96">
-          <Tamagotchi client:only="vue" />
-        </div>
-      </div>
-    </main>
+      <main>
+        <section class="flex flex-col items-center">
+          <div class="flex w-[min(100%,68vh)] flex-col">
+            <div
+              class:list={[
+                "relative aspect-square w-full overflow-hidden rounded-2xl border-4 border-emerald-700 bg-neutral-950",
+                "**:data-phavuer-game:absolute **:data-phavuer-game:inset-0 **:data-phavuer-game:size-full",
+                "**:data-phavuer-canvas:absolute **:data-phavuer-canvas:inset-0 **:data-phavuer-canvas:size-full",
+                "[&_canvas]:block [&_canvas]:touch-none",
+              ]}
+            >
+              <Tamagotchi client:only="vue" />
+            </div>
+
+            <nav class="grid" aria-label="Navigation">
+            </nav>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
